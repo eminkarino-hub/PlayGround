@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Fire Zone 2D</title>
+  <style>
+    :root { color-scheme: dark; }
+    * { box-sizing: border-box; }
+    body { margin:0; overflow:hidden; background:#11151a; font-family:Arial,Helvetica,sans-serif; user-select:none; }
+    canvas { display:block; width:100vw; height:100vh; }
+    #hud { position:fixed; inset:0; pointer-events:none; color:white; }
+    #brand { position:absolute; left:28px; top:20px; font-weight:900; font-size:23px; letter-spacing:.5px; text-shadow:0 2px 3px #000; }
+    #brand b { color:#ffd21a; }
+    #healthWrap { position:absolute; left:28px; bottom:28px; width:240px; }
+    #healthLabel { display:flex; justify-content:space-between; font-size:13px; font-weight:bold; margin-bottom:6px; text-shadow:0 1px 2px #000; }
+    #healthBack { height:12px; background:rgba(0,0,0,.55); border:2px solid rgba(255,255,255,.5); border-radius:8px; overflow:hidden; }
+    #health { height:100%; width:100%; background:#53d476; transition:width .15s; }
+    #ammo { position:absolute; right:28px; bottom:24px; text-align:right; text-shadow:0 2px 3px #000; }
+    #ammoCount { font-size:30px; font-weight:900; }
+    #ammoName { color:#d8dde2; font-size:12px; }
+    #kills { position:absolute; right:28px; top:24px; background:rgba(10,14,18,.7); border:1px solid rgba(255,255,255,.12); border-radius:8px; padding:8px 12px; font-weight:bold; }
+    #zone { position:absolute; left:50%; top:22px; transform:translateX(-50%); background:rgba(10,14,18,.72); border-radius:8px; padding:8px 14px; font-size:13px; }
+    #zone strong { color:#ffd21a; }
+    #crosshair { position:absolute; width:18px; height:18px; transform:translate(-50%,-50%); border:1px solid rgba(255,255,255,.9); border-radius:50%; }
+    #crosshair:before,#crosshair:after { content:""; position:absolute; background:white; }
+    #crosshair:before { width:24px; height:1px; left:-4px; top:8px; }
+    #crosshair:after { width:1px; height:24px; left:8px; top:-4px; }
+    #menu { position:fixed; inset:0; display:flex; align-items:center; justify-content:center; background:rgba(8,12,16,.72); color:white; }
+    #menu.hidden { display:none; }
+    .panel { width:min(420px,calc(100vw - 32px)); text-align:center; background:rgba(18,24,29,.96); border:1px solid rgba(255,255,255,.12); border-radius:14px; padding:34px; box-shadow:0 18px 60px #000; }
+    .panel h1 { margin:0 0 8px; font-size:42px; letter-spacing:-2px; }
+    .panel h1 span { color:#ffd21a; }
+    .panel p { color:#bdc5cc; margin:0 0 22px; }
+    button { pointer-events:auto; border:0; border-radius:8px; background:#ffd21a; color:#16181b; font-weight:900; font-size:16px; padding:14px 24px; cursor:pointer; }
+    #controls { margin-top:18px; font-size:12px; color:#9da7af; }
+  </style>
+</head>
+<body>
+  <canvas id="game"></canvas>
+  <div id="hud">
+    <div id="brand">FIRE <b>ZONE</b></div>
+    <div id="zone">SAFE ZONE <strong id="zoneTime">0:30</strong></div>
+    <div id="kills">KILLS <strong id="killCount">0</strong></div>
+    <div id="healthWrap"><div id="healthLabel"><span>HP</span><span id="hpText">100</span></div><div id="healthBack"><div id="health"></div></div></div>
+    <div id="ammo"><div id="ammoCount">30 / 120</div><div id="ammoName">RIFLE · R30</div></div>
+    <div id="crosshair"></div>
+  </div>
+  <div id="menu">
+    <div class="panel">
+      <h1>FIRE <span>ZONE</span></h1>
+      <p id="menuText">Survive the final zone</p>
+      <button id="play">PLAY NOW</button>
+      <div id="controls">WASD to move · Mouse to aim · Click to shoot · R to reload</div>
+    </div>
+  </div>
+  <script src="game.js"></script>
+</body>
+</html>
